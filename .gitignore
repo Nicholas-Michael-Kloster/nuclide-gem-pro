@@ -1,0 +1,9 @@
+*.lic
+*.key
+*.pem
+*.gempack
+*.gguf
+*.npz
+__pycache__/
+.wrangler/
+.dev.vars

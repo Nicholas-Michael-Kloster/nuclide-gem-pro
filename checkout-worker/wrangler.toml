@@ -1,0 +1,26 @@
+name = "nuclide-checkout-worker"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+STRIPE_ACCOUNT_ID = "acct_1UiPEa2MZSYvNNCq"
+SALES_EMAIL = "ablation@nuclide-research.com"
+ALLOWED_ORIGINS = "https://www.nuclide-research.com,https://nuclide-research.com,https://buy.nuclide-research.com"
+
+[[kv_namespaces]]
+binding = "ORDER_LEDGER"
+id = "59afe8dc0f5d4954bc6b28b6f5fa26f5"
+
+# Inject Stripe Payment Links (2-minute zero-key launch) OR Stripe Checkout API secrets:
+#   npx wrangler secret put STRIPE_PAYMENT_LINK_PRO
+#   npx wrangler secret put STRIPE_PAYMENT_LINK_TEAM
+#   npx wrangler secret put STRIPE_PAYMENT_LINK_ENTERPRISE
+#   npx wrangler secret put STRIPE_PAYMENT_LINK_SPRINT
+# Or full Checkout + Webhook fulfillment:
+#   npx wrangler secret put STRIPE_SECRET_KEY
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET
+#   npx wrangler secret put STRIPE_PRICE_PRO
+#   npx wrangler secret put STRIPE_PRICE_TEAM
+#   npx wrangler secret put STRIPE_PRICE_ENTERPRISE
+#   npx wrangler secret put STRIPE_PRICE_SPRINT
