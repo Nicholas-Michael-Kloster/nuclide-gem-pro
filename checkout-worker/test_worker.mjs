@@ -19,6 +19,28 @@ test("GET / serves strict-CSP Obsidian GEM Pro storefront HTML with zero em dash
   assert.equal(html.includes("Nuclide Research |||"), true);
   assert.equal(html.includes("0.9538 AUROC"), true);
   assert.equal(html.includes("/api/checkout?sku=gem-pro"), true);
+  assert.equal(html.includes("/sample-audit-report.pdf"), true);
+  assert.equal(html.includes('property="og:image"'), true);
+});
+
+test("GET /sample-audit-report.pdf, /sample-audit-findings.sarif.json, and /SHA384SUMS.sample-audit.txt serve verified outputs", async () => {
+  const pdfRes = await handleRequest(new Request("https://buy.nuclide-research.com/sample-audit-report.pdf"), {});
+  assert.equal(pdfRes.status, 200);
+  assert.equal(pdfRes.headers.get("Content-Type"), "application/pdf");
+  const pdfBuf = new Uint8Array(await pdfRes.arrayBuffer());
+  assert.equal(new TextDecoder().decode(pdfBuf.slice(0, 5)), "%PDF-");
+  assert.ok(pdfBuf.length > 35000);
+
+  const sarifRes = await handleRequest(new Request("https://buy.nuclide-research.com/sample-audit-findings.sarif.json"), {});
+  assert.equal(sarifRes.status, 200);
+  const sarif = await sarifRes.json();
+  assert.equal(sarif.version, "2.1.0");
+  assert.ok(Array.isArray(sarif.runs) && sarif.runs.length >= 1);
+
+  const sumsRes = await handleRequest(new Request("https://buy.nuclide-research.com/SHA384SUMS.sample-audit.txt"), {});
+  assert.equal(sumsRes.status, 200);
+  const sums = await sumsRes.text();
+  assert.equal(sums.includes("nuclide-gem-sample-audit-report.pdf"), true);
 });
 
 test("GET /api/checkout supports Payment Links, SKU aliases, and B2B invoice fallback", async () => {

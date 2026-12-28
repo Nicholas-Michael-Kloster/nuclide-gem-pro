@@ -14,6 +14,14 @@
  * - Zero external npm dependencies, zero U+2014 em dashes
  */
 
+import {
+  SAMPLE_AUDIT_PDF_B64,
+  SAMPLE_AUDIT_PDF_SHA384,
+  SAMPLE_AUDIT_SARIF_SHA384,
+  SAMPLE_AUDIT_SARIF_TEXT,
+  SAMPLE_AUDIT_SHA384SUMS
+} from "./sample_audit_assets.js";
+
 const CONTRACT_VERSION = "nuclide-store-checkout/v3";
 const DEFAULT_STRIPE_ACCOUNT_ID = "acct_1UiPEa2MZSYvNNCq";
 const DEFAULT_SALES_EMAIL = "ablation@nuclide-research.com";
@@ -360,6 +368,15 @@ async function createStripeCheckoutSession(params, env, requestOrigin) {
   };
 }
 
+function decodeBase64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) {
+    out[i] = bin.charCodeAt(i);
+  }
+  return out;
+}
+
 function renderStorefrontHtml(url, env) {
   const salesEmail = (env && env.SALES_EMAIL ? String(env.SALES_EMAIL).trim() : "") || DEFAULT_SALES_EMAIL;
   const checkoutState = sanitizeShortText(url.searchParams.get("checkout"), 24);
@@ -384,6 +401,20 @@ function renderStorefrontHtml(url, env) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nuclide Research ||| · GEM Pro &amp; Model Security Audits</title>
+<meta name="description" content="Commercial offline Ed25519 licensing for GEM Pro, signed .gempack Special-Edition Security Models, and 48-Hour Open-Weight LLM Security Audit Sprints from Nuclide Research |||.">
+<meta property="og:site_name" content="Nuclide Research |||">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buy.nuclide-research.com/">
+<meta property="og:title" content="GEM Pro &amp; 48-Hour Model Security Audits · Nuclide Research |||">
+<meta property="og:description" content="Stop silent 2-bit LLM collapse and open-weight supply-chain tampering. Base-free 0.9538 AUROC cliff detection, 100% offline Ed25519 .lic licensing, and signed .gempack Pro Security Models.">
+<meta property="og:image" content="https://www.nuclide-research.com/og-gem-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@nicholasplus">
+<meta name="twitter:title" content="GEM Pro &amp; 48-Hour Model Security Audits · Nuclide Research |||">
+<meta name="twitter:description" content="Offline Ed25519 licensing, base-free 0.9538 AUROC quantization cliff detection, Executive PDF + SARIF 2.1.0 CI gating, and signed .gempack Pro Security Models.">
+<meta name="twitter:image" content="https://www.nuclide-research.com/og-gem-1200x630.png">
 <style>
 :root{--bg:#0b0b0d;--panel:#13151a;--border:#242833;--ink:#f3f5f8;--muted:#9aa3b2;--blue:#3b82f6;--pink:#ec4899;--ok:#22c55e;--warn:#f59e0b}
 *{box-sizing:border-box}
@@ -421,6 +452,10 @@ a{color:#93c5fd;text-decoration:none}a:hover{text-decoration:underline}
 .sprint{background:linear-gradient(135deg,#151822 0%,#1a1320 100%);border:1px solid rgba(236,72,153,.55);border-radius:10px;padding:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-bottom:32px}
 .sprint h2{margin:0 0 8px;font-size:22px}
 .sprint p{margin:0;color:#d1d5db;max-width:680px;font-size:14.5px}
+.sample{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.sample strong{display:block;font-size:15px;margin-bottom:3px}
+.sample span{color:var(--muted);font-size:13.5px}
+.sample-links{display:flex;gap:10px;flex-wrap:wrap}
 .foot{border-top:1px solid var(--border);padding-top:20px;color:var(--muted);font-size:12.5px;line-height:1.6}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#1a1e28;padding:2px 5px;border-radius:4px;color:#e5e7eb}
 @media(max-width:860px){.grid,.proof{grid-template-columns:1fr}.hero h1{font-size:28px}}
@@ -453,6 +488,18 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;ba
     <div class="stat"><div class="k">0.9538 AUROC</div><div class="l">Base-free quantization cliff detection across 900 trials with zero 16-bit base weights (94.7% abrupt cliff recall).</div></div>
     <div class="stat"><div class="k">3 to 0 False Passes</div><div class="l">Joint Refusal-Utility Pareto Gate catches 2-bit models whose refusal stays 100% while MCQ accuracy drops 80% to 33%.</div></div>
     <div class="stat"><div class="k">100% Offline Ed25519</div><div class="l">Zero telemetry, zero cloud phone-home. Air-gapped .lic + signed .gempack verification via pure Python RFC 8032.</div></div>
+  </section>
+
+  <section class="sample" aria-label="Real sample audit deliverable">
+    <div>
+      <strong>Inspect a Real Output Pack Before You Buy (Zero Sign-Up)</strong>
+      <span>Unedited <code>gem-dashboard audit-pack</code> output across 18 checkpoints and 3 local GGUF models with SHA-384 receipts.</span>
+    </div>
+    <div class="sample-links">
+      <a class="btn" href="/sample-audit-report.pdf" target="_blank" rel="noopener noreferrer">2-Page Executive PDF</a>
+      <a class="btn" href="/sample-audit-findings.sarif.json" target="_blank" rel="noopener noreferrer">SARIF 2.1.0 JSON</a>
+      <a class="btn" href="/SHA384SUMS.sample-audit.txt" target="_blank" rel="noopener noreferrer">SHA-384 Receipts</a>
+    </div>
   </section>
 
   <section class="grid">
@@ -561,6 +608,38 @@ export async function handleRequest(request, env = {}) {
   if ((request.method === "GET" || request.method === "HEAD") && (path === "/" || path === "/store")) {
     const resp = htmlResponse(renderStorefrontHtml(url, env), 200);
     return request.method === "HEAD" ? new Response(null, { status: 200, headers: resp.headers }) : resp;
+  }
+
+  if ((request.method === "GET" || request.method === "HEAD") && path === "/sample-audit-report.pdf") {
+    const pdfBytes = decodeBase64ToBytes(SAMPLE_AUDIT_PDF_B64);
+    const headers = {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": 'inline; filename="nuclide-gem-sample-audit-report.pdf"',
+      "X-Content-SHA384": SAMPLE_AUDIT_PDF_SHA384,
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "public, max-age=3600"
+    };
+    return new Response(request.method === "HEAD" ? null : pdfBytes, { status: 200, headers });
+  }
+
+  if ((request.method === "GET" || request.method === "HEAD") && path === "/sample-audit-findings.sarif.json") {
+    const headers = {
+      "Content-Type": "application/sarif+json; charset=utf-8",
+      "Content-Disposition": 'inline; filename="nuclide-gem-sample-audit-findings.sarif.json"',
+      "X-Content-SHA384": SAMPLE_AUDIT_SARIF_SHA384,
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "public, max-age=3600"
+    };
+    return new Response(request.method === "HEAD" ? null : SAMPLE_AUDIT_SARIF_TEXT, { status: 200, headers });
+  }
+
+  if ((request.method === "GET" || request.method === "HEAD") && path === "/SHA384SUMS.sample-audit.txt") {
+    const headers = {
+      "Content-Type": "text/plain; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "public, max-age=3600"
+    };
+    return new Response(request.method === "HEAD" ? null : SAMPLE_AUDIT_SHA384SUMS, { status: 200, headers });
   }
 
   if ((request.method === "GET" || request.method === "HEAD") && (path === "/api/health" || path === "/health")) {
@@ -712,6 +791,9 @@ export async function handleRequest(request, env = {}) {
       error: "Not found",
       endpoints: [
         "GET /",
+        "GET /sample-audit-report.pdf",
+        "GET /sample-audit-findings.sarif.json",
+        "GET /SHA384SUMS.sample-audit.txt",
         "GET /api/health",
         "POST /api/checkout",
         "GET /api/checkout?sku=gem-pro",
