@@ -10,18 +10,18 @@ This private vault holds Nuclide Research's commercial fulfillment toolchain, St
 
 ## 1. Live Commercial Storefront & Stripe Checkout (`checkout-worker/`)
 
-- **Live Cloudflare Worker URL:** `https://nuclide-checkout-worker.nicholas-256.workers.dev/`
+- **Live Branded Storefront:** `https://buy.nuclide-research.com/` (backed by `nuclide-checkout-worker`)
+- **Live Hard Front-Door Paywall:** `https://www.nuclide-research.com/` (`PAYWALL_FRONTDOOR_MODE="true"`)
 - **Stripe Account:** `acct_1UiPEa2MZSYvNNCq`
 - **Cloudflare KV Order Ledger:** `ORDER_LEDGER` (`59afe8dc0f5d4954bc6b28b6f5fa26f5`)
 
-### Activate Instant Credit-Card Checkout (2 Minutes - Zero API Keys Required)
-Create 4 Stripe Payment Links in your Stripe Dashboard (`acct_1UiPEa2MZSYvNNCq`) and set them via Wrangler secrets:
+### Active Stripe Payment Links (`4/4` Live)
 ```bash
 cd checkout-worker
 npx wrangler secret put STRIPE_PAYMENT_LINK_PRO         # $299/yr GEM Pro
 npx wrangler secret put STRIPE_PAYMENT_LINK_TEAM        # $1,995/yr GEM Team (5 seats)
 npx wrangler secret put STRIPE_PAYMENT_LINK_ENTERPRISE  # $6,000/yr GEM Enterprise (25 seats)
-npx wrangler secret put STRIPE_PAYMENT_LINK_SPRINT      # $3,500-$5,000 48-Hour Audit Sprint
+npx wrangler secret put STRIPE_PAYMENT_LINK_SPRINT      # $5,000 48-Hour Audit Sprint
 ```
 
 ### Or Activate Full Dynamic Stripe Checkout + HMAC-SHA256 Webhook Fulfillment
@@ -73,6 +73,33 @@ Customer verifies and installs offline (hard-gated behind valid Ed25519 Pro `.li
 ```bash
 gem-dashboard pro-pack install gem-pro-security-2027.01.gempack
 gem-dashboard pro-pack list --json
+```
+
+---
+
+## 4. Train Pro Special-Edition F16 Security LoRAs & Sync to Private Google Cloud Drive
+
+Zero proprietary weights are uploaded to Hugging Face (`audit-hf-zero` enforces `total_models_found == 0`). All weights and signed `.gempack` bundles live strictly inside `~/.config/nuclide-founder/model_vault/` (`0700`, outside git) and private Google Workspace Drive (`gdrive:05 - Code, Repos & Backups/Nuclide-Private-Model-Vault`).
+
+```bash
+python3 scripts/train_gem_pro_security_models.py --epochs 4 --layers 8 --pack-version 2027.01 --resume
+python3 scripts/sync_private_model_vault.py push
+python3 scripts/sync_private_model_vault.py audit-hf-zero
+```
+
+---
+
+## 5. Build a Compiled Native Cython `.so` Commercial Release Tarball
+
+Packages GEM Pro with all 4 commercial crown-jewel modules (`licensing`, `pro_model_pack`, `client_audit_pack`, `ptq_audit`) compiled to stripped native x86_64 `.so` binaries (zero plaintext `.py` Pro source), bundled with the signed `.gempack` and inner `SHA384SUMS.bundle.txt`:
+
+```bash
+python3 scripts/build_compiled_pro_release.py \
+  --customer "Acme AI Security" \
+  --version v2.8.0 \
+  --mode cython \
+  --license ~/.config/nuclide-founder/issued/acme_pro.lic \
+  --pro-pack ~/.config/nuclide-founder/model_vault/pro_packs/gem-pro-security-2027.01.gempack
 ```
 
 ---

@@ -79,8 +79,8 @@ export const SKU_CATALOG = {
     sku: "audit-sprint",
     alias: "audit-sprint",
     name: "48-Hour Open-Weight Model & Quantization Security Audit Sprint",
-    amount_usd: 3500,
-    billing_label: "$3,500 - $5,000 fixed fee",
+    amount_usd: 5000,
+    billing_label: "$5,000 fixed fee",
     mode: "payment",
     price_env_key: "STRIPE_PRICE_SPRINT",
     link_env_key: "STRIPE_PAYMENT_LINK_SPRINT",
@@ -469,9 +469,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;ba
       <span>Nuclide Research |||</span>
     </div>
     <nav class="nav">
-      <a href="https://www.nuclide-research.com/">Research Portal</a>
-      <a href="https://www.nuclide-research.com/gem/">GEM Overview</a>
-      <a href="https://www.nuclide-research.com/research/entry-038">Entry 038 Proof</a>
+      <a href="https://www.nuclide-research.com/">Licensing Gate</a>
+      <a href="/sample-audit-report.pdf" target="_blank" rel="noopener noreferrer">Sample Audit PDF</a>
+      <a href="/sample-audit-findings.sarif.json" target="_blank" rel="noopener noreferrer">SARIF 2.1.0</a>
       <a href="mailto:${escapeHtml(salesEmail)}">Enterprise Sales</a>
     </nav>
   </header>
@@ -552,7 +552,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;ba
   <section class="sprint">
     <div>
       <h2>48-Hour Open-Weight Model &amp; Quantization Security Audit Sprint</h2>
-      <p>Need immediate CISO sign-off on 1-5 candidate models (GGUF, Ollama, or OpenAI-compatible)? Nuclide Research runs our full 4-layer supply-chain + base-free quantization audit and delivers a boardroom Executive PDF, SARIF 2.1.0 report, SHA-384 evidence bundle, and 30-minute engineering readout in 48 hours. Fixed fee: <strong>$3,500 - $5,000</strong>.</p>
+      <p>Need immediate CISO sign-off on 1-5 candidate models (GGUF, Ollama, or OpenAI-compatible)? Nuclide Research runs our full 4-layer supply-chain + base-free quantization audit and delivers a boardroom Executive PDF, SARIF 2.1.0 report, SHA-384 evidence bundle, and 30-minute engineering readout in 48 hours. Fixed fee: <strong>$5,000</strong>.</p>
     </div>
     <a class="btn pink" href="/api/checkout?sku=audit-sprint">Book 48-Hour Audit Sprint</a>
   </section>

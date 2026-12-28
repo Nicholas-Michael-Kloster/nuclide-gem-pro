@@ -128,7 +128,7 @@ def build_release(
         shutil.copytree(
             gem_repo / "src" / "caustic",
             caustic_dst,
-            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", "claire_*", "lauren_*"),
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", "claire_*", "lauren_*", "gem_engineer*"),
         )
 
         # Compile protected commercial modules and remove their plaintext .py source
