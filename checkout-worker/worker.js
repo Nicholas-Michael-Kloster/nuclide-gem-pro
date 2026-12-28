@@ -21,6 +21,7 @@ import {
   SAMPLE_AUDIT_SARIF_TEXT,
   SAMPLE_AUDIT_SHA384SUMS
 } from "./sample_audit_assets.js";
+import { OFFER_SHEET_PDF_B64, OFFER_SHEET_PDF_SHA384 } from "./offer_sheet_assets.js";
 
 const CONTRACT_VERSION = "nuclide-store-checkout/v3";
 const DEFAULT_STRIPE_ACCOUNT_ID = "acct_1UiPEa2MZSYvNNCq";
@@ -552,7 +553,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;ba
   <section class="sprint">
     <div>
       <h2>48-Hour Open-Weight Model &amp; Quantization Security Audit Sprint</h2>
-      <p>Need immediate CISO sign-off on 1-5 candidate models (GGUF, Ollama, or OpenAI-compatible)? Nuclide Research runs our full 4-layer supply-chain + base-free quantization audit and delivers a boardroom Executive PDF, SARIF 2.1.0 report, SHA-384 evidence bundle, and 30-minute engineering readout in 48 hours. Fixed fee: <strong>$5,000</strong>.</p>
+      <p>Need immediate CISO sign-off on 1-5 candidate models (GGUF, Ollama, or OpenAI-compatible)? Nuclide Research runs our full 4-layer supply-chain + base-free quantization audit and delivers a boardroom Executive PDF, SARIF 2.1.0 report, SHA-384 evidence bundle, and 30-minute engineering readout in 48 hours. Fixed fee: <strong>$5,000</strong>. <a href="/audit-sprint-offer.pdf" target="_blank" rel="noopener noreferrer">Download 1-Page Offer PDF</a>.</p>
     </div>
     <a class="btn pink" href="/api/checkout?sku=audit-sprint">Book 48-Hour Audit Sprint</a>
   </section>
@@ -608,6 +609,18 @@ export async function handleRequest(request, env = {}) {
   if ((request.method === "GET" || request.method === "HEAD") && (path === "/" || path === "/store")) {
     const resp = htmlResponse(renderStorefrontHtml(url, env), 200);
     return request.method === "HEAD" ? new Response(null, { status: 200, headers: resp.headers }) : resp;
+  }
+
+  if ((request.method === "GET" || request.method === "HEAD") && path === "/audit-sprint-offer.pdf") {
+    const pdfBytes = decodeBase64ToBytes(OFFER_SHEET_PDF_B64);
+    const headers = {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": 'inline; filename="Nuclide_48h_Model_Audit_Sprint_Offer.pdf"',
+      "X-Content-SHA384": OFFER_SHEET_PDF_SHA384,
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "public, max-age=3600"
+    };
+    return new Response(request.method === "HEAD" ? null : pdfBytes, { status: 200, headers });
   }
 
   if ((request.method === "GET" || request.method === "HEAD") && path === "/sample-audit-report.pdf") {
@@ -791,6 +804,7 @@ export async function handleRequest(request, env = {}) {
       error: "Not found",
       endpoints: [
         "GET /",
+        "GET /audit-sprint-offer.pdf",
         "GET /sample-audit-report.pdf",
         "GET /sample-audit-findings.sarif.json",
         "GET /SHA384SUMS.sample-audit.txt",

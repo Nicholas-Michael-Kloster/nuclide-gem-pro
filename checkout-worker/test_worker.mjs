@@ -41,6 +41,13 @@ test("GET /sample-audit-report.pdf, /sample-audit-findings.sarif.json, and /SHA3
   assert.equal(sumsRes.status, 200);
   const sums = await sumsRes.text();
   assert.equal(sums.includes("nuclide-gem-sample-audit-report.pdf"), true);
+
+  const offerRes = await handleRequest(new Request("https://buy.nuclide-research.com/audit-sprint-offer.pdf"), {});
+  assert.equal(offerRes.status, 200);
+  assert.equal(offerRes.headers.get("Content-Type"), "application/pdf");
+  const offerBuf = new Uint8Array(await offerRes.arrayBuffer());
+  assert.equal(new TextDecoder().decode(offerBuf.slice(0, 5)), "%PDF-");
+  assert.ok(offerBuf.length > 35000);
 });
 
 test("GET /api/checkout supports Payment Links, SKU aliases, and B2B invoice fallback", async () => {
